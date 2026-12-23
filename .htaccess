@@ -1,0 +1,11 @@
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Never serve the git folder or repo files
+RewriteRule ^\.git - [F,L]
+RewriteRule ^README\.md$ - [F,L]
+
+# One address: https://harpreetsingh.io
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://harpreetsingh.io%{REQUEST_URI} [R=301,L]
